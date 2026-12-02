@@ -1,0 +1,27 @@
+
+name: Deploy Second PHP Application
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create second application directory
+        run: |
+          mkdir -p /var/www/html/app2
+
+      - name: Deploy second PHP application
+        run: |
+          install -m 664 index.php /var/www/html/app2/index.php
+
+      - name: Verify second application
+        run: |
+          curl -f http://localhost/app2/index.php
